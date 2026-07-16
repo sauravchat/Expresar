@@ -1,0 +1,53 @@
+47b5a3a84b5a1c2c6667d2ba9b073afe77cb7ddd - deepgram
+
+We are designing a voice assistant. The attached are proposed screens for the assistant. The logo file is also attached. The whole project will be based on react, fast api and python. There will be 2 consoles under 2 URLs - one admin console and another customer ui. The admin console will have a plain admin screen with login and password. The admin credential (uid - krakatoa, pwd - krakatoa) will be saved in a xml file. So basically hardcoded in the XML file. The login screen is not attached but it will be a vanilla login screen with the logo watermarked. Once the user logs in, the admin_ui_dashboard will be visible. There the admin can add "Add New Voice Profile" which will then pop up a screen titled "Voice Configuration". The screen will be similar to "Voice Configuration of John Doe" but for user addition the name will be missing because we haven't added any user yet. Next, the admin can record, upload a voice sample (max recording length will be 2 mins). Admin can then save the voice sample. Whether the assistant need to reply in text or voice, the option down there will decide. The default will be text. There will be a name field and image upload field also. All these will be saved to database. Admin can also edit any entry by hovering over the name and clicking on the entry upon wich a similar pop up will show. 
+
+In the admin preferance console, System name would be editable field. The code will pickup the system time zone from the system where the program will be running. The Default voice response will be Emily - Conversational English (US), Steve - Conversational English (US), Puja - Conversational Bengali, Rony - Conversational Bengali. The default will be Emily. AI speech processing model will have 2 options - DeepGram and Whisper with Deepgram being the default. Profile data retention will be default 90 days while other options being 7 days, 1 month, 6 months and 12 months. Same options will be there for Voice Sample Retention. In both cases, the default will be 90 days. 
+
+The User Management and Analytics screens will be not clickable for the time being. 
+
+Although the image shows Voice Profiles and Dashboard as different, but those are the same. In actual implementation, only Dashboard will be present. 
+
+All these information can be saved into MySQL and/or SQLLite database. 
+
+For the customer UI anyone can open the page but it will only work when the voice recognition happens. If voice recognition fails, then the assistant will say - "Soory, voice not recognized".
+
+For voice related tasks, we will use Deepgram by default. For LLM, we will use gpt-4o-mini. For both openai and deepgram, the URLs and keys etc. will be stored in the .env file.
+
+The frontend piece will be in react and shall be under the frontend folder. The backend will be under backend folder. The images are already under img folder. Create a db folder under which we will have the database scripts. 
+
+To make it multilingual, the admin 'Voice Configuration' page will have a language preference. According to the language, the Deepgram API will be called - both for speech to text and text to speech. 
+
+Create a python virtual environment for this purpose and make sure all packages installed are noted down in requirements.txt so that this can be replicated on a different machine. 
+
+In fact, at the end, create a readme with all the instructions required to take this code and run on a different machine.
+
+
+
+-------------------------
+
+Write me a tic-tac-toe program that I will play with computer. The tech stack will be react along with fastapi. The UI screen is attached. The human moves will be based on text and can be done from the command prompt or passed via API URL. The command text will be like cross for position 2, with position 1 starting at top left and 9th position and bottom right with positions increasing from left to right. Create a virtual python environment for this. Cross or 0, i.e. the symbols in tic-tac-toe will be randomly assigned to participants and can vary across each round of play. The frontend will be under frontend folder and backend under backend folder. Remember this tic-tac-toe program can be called from another program so create a MCP exposing the URL for the moves. 
+
+Always use cmd /c for all shell executions.
+
+
+-----------------
+
+Following modifications required -
+
+a. use the attached image file as logo
+b. in the admin screen, there is no 'Delete Configuration' button. Add that and implement the functionality.
+c. mark the Name and voice sample section mandatory in the voice sample 'add new voice profile' page.
+d. In the voice sample enrollment section, remove the upload voice sample section. Let's have record your voice sample only. 
+e. Save the data in a json file. The actual recording and image should be stored in  
+f. There is a chance that SQLLite will be used later so put the database operation logic inside an adapter (adapter design pattern) such that later MySQL can be replaced by SQLLite. In fact create the complete SQL file for SQLLite also for later purpose. 
+g. change the admin name from Sarah Miller to the admin user from the XML file. In this case it will be krakatoa. But don't just hard code it. Make sure the value is retrieved from the XML file. 
+h. I have upadated the OpenAI and Deepgram key. 
+i. implement Extended Intent Timeouts using utterance_end_ms feature of deepgram API. Set it to 3000 ms to allow long pauses.
+j. for repeatiation tolerance, use filler_words=false and smart_format=true
+h. show the user what they are speaking in real time. 
+k. set the confidence to 80. In case the confidence (as available in deepgram) is less than 80, ask the user for clarification.
+l. in the voice assistant screen, the microphone should always be enabled unless manually turned off. 
+m. in case the confidence score is more than 80 and the extended intended timeout passes, then directly call deepgram API to convert the speech to text, pass it to LLM and either share the text response or speech response depending on the preference set in the admin screen.
+n. remember to set the language in deepgram api based on the preference set in admin screen.
+
